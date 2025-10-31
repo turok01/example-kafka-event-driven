@@ -1,8 +1,8 @@
 package org.example.service;
 
-import org.example.dto.InventoryRejectedEvent;
-import org.example.dto.InventoryReservedEvent;
-import org.example.event.OrderPlacedEvent;
+import org.example.event.InventoryRejectedEvent;
+import org.example.event.InventoryReservedEvent;
+import org.example.order.event.OrderPlacedEvent;
 import org.example.repository.InventoryRepository;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;

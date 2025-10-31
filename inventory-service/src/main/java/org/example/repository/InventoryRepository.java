@@ -1,7 +1,7 @@
 package org.example.repository;
 
 import jakarta.annotation.PostConstruct;
-import org.example.event.OrderPlacedEvent;
+import org.example.order.event.OrderPlacedEvent;
 import org.springframework.stereotype.Repository;
 
 import java.util.Map;

@@ -1,3 +1,3 @@
-package org.example.dto;
+package org.example.event;
 
 public record InventoryReservedEvent(String orderID, String email) {}
