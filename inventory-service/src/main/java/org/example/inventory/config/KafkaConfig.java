@@ -1,4 +1,4 @@
-package org.example.config;
+package org.example.inventory.config;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.config.TopicConfig;

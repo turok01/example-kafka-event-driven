@@ -1,11 +1,11 @@
-package org.example;
+package org.example.analytics;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class InventoryApplication {
+public class AnalyticsApplication {
     public static void main(String[] args) {
-        SpringApplication.run(InventoryApplication.class, args);
+        SpringApplication.run(AnalyticsApplication.class, args);
     }
 }

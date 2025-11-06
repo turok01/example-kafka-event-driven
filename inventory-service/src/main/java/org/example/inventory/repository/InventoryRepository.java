@@ -1,4 +1,4 @@
-package org.example.repository;
+package org.example.inventory.repository;
 
 import jakarta.annotation.PostConstruct;
 import org.example.order.event.OrderPlacedEvent;

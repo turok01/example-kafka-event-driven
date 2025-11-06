@@ -1,4 +1,4 @@
-package org.example.service;
+package org.example.notification.service;
 
 import org.example.inventory.event.InventoryRejectedEvent;
 import org.example.inventory.event.InventoryReservedEvent;

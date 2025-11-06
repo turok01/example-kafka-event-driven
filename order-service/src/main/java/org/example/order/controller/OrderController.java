@@ -1,7 +1,7 @@
-package org.example.controller;
+package org.example.order.controller;
 
-import org.example.dto.OrderRequest;
-import org.example.service.OrderService;
+import org.example.order.dto.OrderRequest;
+import org.example.order.service.OrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
