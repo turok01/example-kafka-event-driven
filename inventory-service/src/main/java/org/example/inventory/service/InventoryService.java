@@ -1,5 +1,6 @@
 package org.example.inventory.service;
 
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.example.inventory.event.InventoryRejectedEvent;
 import org.example.inventory.event.InventoryReservedEvent;
 import org.example.order.event.OrderPlacedEvent;
@@ -8,7 +9,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
+
+import java.util.Random;
+import java.util.concurrent.CompletableFuture;
 
 @Service
 public class InventoryService {
@@ -42,8 +47,19 @@ public class InventoryService {
                     orderPlacedEvent.email()
             );
 
-            kafkaTemplate.send("inventory-rejected", inventoryRejectedEvent.orderID(), inventoryRejectedEvent);
+//            ProducerRecord<String, Object> producerRecord = new ProducerRecord<>("inventory-rejected", inventoryRejectedEvent.orderID(), inventoryRejectedEvent);
+//            producerRecord.headers().add("someHeader", String.valueOf(new Random().nextLong()).getBytes());
+//            kafkaTemplate.send(producerRecord);
+            CompletableFuture<SendResult<String, Object>> future = kafkaTemplate.send("inventory-rejected", inventoryRejectedEvent.orderID(), inventoryRejectedEvent);
             logger.info("Send inventory reserved event: {}", inventoryRejectedEvent);
+            future.whenComplete(((stringObjectSendResult, throwable) -> {
+                if (throwable != null) {
+                    logger.error("Error sending inventory rejected event in thread {}", Thread.currentThread().getName());
+                }
+                else {
+                    logger.error("Success sending inventory rejected event in thread {}", Thread.currentThread().getName());
+                }
+            }));
         }
     }
 }
