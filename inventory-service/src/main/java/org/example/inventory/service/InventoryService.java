@@ -3,6 +3,7 @@ package org.example.inventory.service;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.example.inventory.event.InventoryRejectedEvent;
 import org.example.inventory.event.InventoryReservedEvent;
+import org.example.inventory.logger.Loggable;
 import org.example.order.event.OrderPlacedEvent;
 import org.example.inventory.repository.InventoryRepository;
 import org.slf4j.Logger;
@@ -27,6 +28,7 @@ public class InventoryService {
         this.kafkaTemplate = kafkaTemplate;
     }
 
+    @Loggable
     @KafkaListener(topics = "order-placed")
     public void reserveInventory(OrderPlacedEvent orderPlacedEvent) {
         logger.info("Received order placed event: {}", orderPlacedEvent);
